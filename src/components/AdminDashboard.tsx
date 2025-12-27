@@ -5,7 +5,7 @@ interface AdminDashboardProps {
   onLogout: () => void;
 }
 
-export function AdminDashboard({ onLogout }: AdminDashboardProps) {
+export function AdminDashboard({ onNavigate, onLogout }: AdminDashboardProps) {
   return (
     <div className="min-h-screen p-6">
       <div className="container mx-auto max-w-7xl">
@@ -119,6 +119,13 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
               count={3}
               description="Post hostel updates"
             />
+            <ManagementCard
+              icon={<Users className="w-10 h-10 text-teal-600" />}
+              title="Users"
+              count={usersCount()}
+              description="Create student/admin accounts"
+              onClick={() => onNavigate('admin-users')}
+            />
           </div>
         </div>
 
@@ -181,7 +188,7 @@ function PendingActionCard({ title, description, action, type }: any) {
   );
 }
 
-function ManagementCard({ icon, title, count, description }: any) {
+function ManagementCard({ icon, title, count, description, onClick }: any) {
   return (
     <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition-all">
       <div className="flex items-center justify-between mb-4">
@@ -190,9 +197,19 @@ function ManagementCard({ icon, title, count, description }: any) {
       </div>
       <h3 className="text-xl mb-2 text-gray-800">{title}</h3>
       <p className="text-gray-600 text-sm">{description}</p>
-      <button className="mt-4 w-full py-2 bg-gray-100 text-gray-800 rounded-lg hover:bg-gray-200 transition-all">
+      <button onClick={onClick} className="mt-4 w-full py-2 bg-gray-100 text-gray-800 rounded-lg hover:bg-gray-200 transition-all">
         Manage
       </button>
     </div>
   );
+}
+
+function usersCount() {
+  try {
+    const raw = localStorage.getItem('hms_users');
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.length : 0;
+  } catch {
+    return 0;
+  }
 }

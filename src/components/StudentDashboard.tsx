@@ -108,6 +108,15 @@ export function StudentDashboard({ studentInfo, onNavigate, onLogout }: StudentD
               onClick={() => onNavigate('notifications')}
               badge="3 New"
             />
+
+            {/* Change Password */}
+            <FeatureCard
+              icon={<User className="w-12 h-12" />}
+              title="Change Password"
+              description="Update your account password"
+              gradient="from-gray-500 to-gray-700"
+              onClick={() => onNavigate('change-password')}
+            />
           </div>
         </div>
 

@@ -1,10 +1,11 @@
 import { Building2, FileText, Phone, Calendar, ShoppingBag, Utensils, Bell } from 'lucide-react';
 
 interface HomeProps {
-  onLogin: (role: 'student' | 'admin') => void;
+  onLogin: () => void;
+  onAdminSetup: () => void;
 }
 
-export function Home({ onLogin }: HomeProps) {
+export function Home({ onLogin, onAdminSetup }: HomeProps) {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -17,10 +18,16 @@ export function Home({ onLogin }: HomeProps) {
             <span className="text-2xl">HostelEase</span>
           </div>
           <button
-            onClick={() => onLogin('admin')}
+            onClick={() => onLogin()}
             className="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all"
           >
-            Admin Login
+            Login
+          </button>
+          <button
+            onClick={() => onAdminSetup()}
+            className="ml-3 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all"
+          >
+            Admin Setup
           </button>
         </nav>
 
@@ -33,10 +40,10 @@ export function Home({ onLogin }: HomeProps) {
             Manage everything digitally in one place.
           </p>
           <button
-            onClick={() => onLogin('student')}
+            onClick={() => onLogin()}
             className="px-10 py-4 bg-white text-blue-600 rounded-xl hover:shadow-2xl transform hover:scale-105 transition-all text-lg"
           >
-            Student Login
+            Get Started (Login)
           </button>
         </div>
 
@@ -104,7 +111,7 @@ export function Home({ onLogin }: HomeProps) {
             Join hundreds of students already using HostelEase
           </p>
           <button
-            onClick={() => onLogin('student')}
+            onClick={() => onLogin()}
             className="px-10 py-4 bg-white text-blue-600 rounded-xl hover:shadow-2xl transform hover:scale-105 transition-all text-lg"
           >
             Get Started Now
